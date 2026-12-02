@@ -14,7 +14,7 @@ I enjoy life and try to be grateful
 # Who are you, visitor?
 
 ### * You are trying to hire me / collaborate
-Check out my [CV](/cv/) as well [my story](/story/) to see if I'm a fit. Currently I'm looking to do something cool during term-time as well Easter break!
+Check out my [CV](/cv/) as well as [about me](/about/) to see if I'm a fit. Currently I'm looking to do something cool during term-time as well Easter break!
 
 ### * You know me
 Text me and let's catch up sometime irl :)
