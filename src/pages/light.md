@@ -14,5 +14,4 @@ The other interns were also so cracked!
 Check out [Nobel](https://nobelsu.com/), [WeiWei](https://www.linkedin.com/in/yuzhong-luo-1126452b0/), [Desmond](https://www.desmondzee.tech/)! The Light mafia😈
 
 
-![[light-portrait.jpg]]
-![[light-portrait.jpg|100]]
+![[light-portrait.jpg|300]]
