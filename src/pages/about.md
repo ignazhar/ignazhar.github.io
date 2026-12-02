@@ -9,7 +9,7 @@ I was born and lived in Ukraine until I moved to Cambridge in 2025 to study CS. 
 
 In school I did lots of olympiads. Read more in [achievements](/achievements/).
 
-In summer 2026 I interned as an AI Engineer at [Light](https://light.inc/), an AI-native financial platform.
+In summer 2026 I interned as an AI Engineer at [Light](/light/), an AI-native financial platform.
 
 Winter 26/27 I will be spending at [Ithacus](https://www.ithacus.ai/).
 
