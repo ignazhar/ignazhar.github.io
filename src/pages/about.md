@@ -7,7 +7,7 @@ Hey! My name is Ihnat.
 
 I was born and lived in Ukraine until I moved to Cambridge in 2025 to study CS. Grateful to get a 200'000£+ scholarship, in my 2nd year currently :)
 
-In school I did lots of olympiads. Read more in [competitions](/competitions/).
+In school I did lots of olympiads. Read more in [achievements](/achievements/).
 
 In summer 2026 I interned as an AI Engineer at [Light](https://light.inc/), an AI-native financial platform.
 

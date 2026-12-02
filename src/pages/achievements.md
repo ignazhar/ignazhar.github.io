@@ -5,7 +5,7 @@ title: Competitions
 
 ### Scholarships
 * 2023/2024 President of Ukraine scholarship
-* 2024 President of Ukraine award for academic achievements
+* 2024 President of Ukraine award for academic achievements -- **100'000UAH**(~2'000£).
 * University:
   * Cambridge Trust Global Impact & Rowan-Williams Scholarship recipient, **200'000£+** covering 4 years at Cambridge
   * Gloval Talent Fund "Backing Ingenuity for Growth" [scholar](https://www.globtalent.org/gtf-big-talent-scholars-bios/ihnat-zharikhin)
