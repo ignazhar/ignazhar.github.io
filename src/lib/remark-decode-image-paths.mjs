@@ -1,6 +1,9 @@
 // Makes images "just work" in every Markdown page and post:
 //  • ![](images/Pasted%20image%2020261118.png)  → decodes %20 so Astro finds the file
 //  • ![[teamphoto.jpg]]                         → Obsidian wikilink → normal image
+//  • ![[teamphoto.jpg|400]] or ![Team|400](images/teamphoto.jpg)
+//                                               → shown 400px wide (Obsidian's size syntax;
+//                                                 |400x300 sets width and height)
 //  • If the image isn't next to the file, it's looked up in the shared image
 //    folders below — so one photo folder serves the blog, the home page and
 //    pages like src/pages/volleyball.md.
@@ -45,13 +48,30 @@ function resolveImage(url, fileDir) {
   return asRelative(found ? path.relative(fileDir, found) : wanted);
 }
 
+// "400" or "400x300", optionally at the end of an alt text: "Team photo|400"
+const SIZE = /^(?:(.*)\|)?\s*(\d+)(?:x(\d+))?\s*$/;
+
+/** Split Obsidian's "alt|400x300" into alt text and a size for the <img>. */
+function applySize(image, label) {
+  const m = SIZE.exec(label ?? '');
+  if (!m) {
+    image.alt = label ?? '';
+    return image;
+  }
+  image.alt = (m[1] ?? '').trim();
+  const props = { width: Number(m[2]) };
+  if (m[3]) props.height = Number(m[3]);
+  image.data = { ...image.data, hProperties: { ...image.data?.hProperties, ...props } };
+  return image;
+}
+
 function splitWikiImages(node, fileDir) {
   const out = [];
   let last = 0;
   for (const m of node.value.matchAll(WIKI_IMAGE)) {
     if (m.index > last) out.push({ type: 'text', value: node.value.slice(last, m.index) });
-    const alt = m[2] && !/^\d+(x\d+)?$/.test(m[2]) ? m[2] : '';
-    out.push({ type: 'image', url: resolveImage(m[1].trim(), fileDir), alt, title: null });
+    const image = { type: 'image', url: resolveImage(m[1].trim(), fileDir), title: null };
+    out.push(applySize(image, m[2]));
     last = m.index + m[0].length;
   }
   if (last === 0) return null;
@@ -65,6 +85,9 @@ function walk(node, fileDir) {
   for (const child of node.children) {
     if (child.type === 'image' && child.url && !isRemote(child.url)) {
       child.url = resolveImage(child.url, fileDir);
+    }
+    if (child.type === 'image' && child.alt?.includes('|')) {
+      applySize(child, child.alt);
     }
     if (child.type === 'text' && child.value.includes('![[')) {
       const replaced = splitWikiImages(child, fileDir);
